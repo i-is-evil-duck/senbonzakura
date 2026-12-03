@@ -1,34 +1,7 @@
 package com.j3ly.senbonzakura;
 
-import com.j3ly.senbonzakura.entity.ModEntities;
-import com.j3ly.senbonzakura.entity.boss.ChaoticBossEntity;
-import com.j3ly.senbonzakura.entity.boss.DralliusChaosUnleashedEntity;
-import com.j3ly.senbonzakura.entity.boss.DralliusVisionsOfDoomEntity;
-import com.j3ly.senbonzakura.entity.boss.FelioOfFlameEntity;
-import com.j3ly.senbonzakura.entity.boss.FrozenSerpentEntity;
-import com.j3ly.senbonzakura.entity.boss.IeirithOfIceEntity;
-import com.j3ly.senbonzakura.entity.boss.KingSlimeEntity;
-import com.j3ly.senbonzakura.entity.boss.KrakenGuardianEntity;
-import com.j3ly.senbonzakura.entity.boss.LuciusRetainerOfRuinEntity;
-import com.j3ly.senbonzakura.entity.boss.QueenSpiderEntity;
-import com.j3ly.senbonzakura.entity.boss.SakuraiWahikoEntity;
-import com.j3ly.senbonzakura.entity.boss.SerrikOfShadowEntity;
-import com.j3ly.senbonzakura.entity.boss.SinfulBishopEntity;
-import com.j3ly.senbonzakura.entity.boss.SinfulSquireEntity;
-import com.j3ly.senbonzakura.entity.boss.SinisterKnightEntity;
-import com.j3ly.senbonzakura.entity.boss.SkeletonGeneralEntity;
-import com.j3ly.senbonzakura.entity.boss.TherimOfThunderEntity;
-import com.j3ly.senbonzakura.entity.boss.WahikoOfWindEntity;
-import com.j3ly.senbonzakura.entity.boss.WendigoWarlordEntity;
-import com.j3ly.senbonzakura.entity.boss.WerewolfTribeChiefEntity;
-import com.j3ly.senbonzakura.entity.boss.ZombieGeneralEntity;
-import com.j3ly.senbonzakura.entity.worm.OceanSerpentEntity;
-import com.j3ly.senbonzakura.entity.worm.WormEntity;
-import com.j3ly.senbonzakura.entity.worm.WormVariant;
 import com.j3ly.senbonzakura.effect.CinderingEffect;
 import com.j3ly.senbonzakura.item.*;
-import com.j3ly.senbonzakura.item.boss.*;
-import com.j3ly.senbonzakura.item.music.*;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -37,29 +10,20 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 //? if neoforge {
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -73,7 +37,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 //?}
 
 import java.util.Random;
-import java.util.Set;
 
 //? if neoforge {
 @Mod(SenbonzakuraMod.MOD_ID)
@@ -85,7 +48,6 @@ public class SenbonzakuraMod {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, MOD_ID);
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MOD_ID);
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
     // Particles
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> CINDERING_PARTICLES =
@@ -153,203 +115,16 @@ public class SenbonzakuraMod {
     public static final DeferredHolder<Item, Item> GOLD_COIN = ITEMS.register("gold_coin", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> SHINY_COIN = ITEMS.register("shiny_coin", () -> new Item(new Item.Properties()));
 
-    // Boss summon items
-    public static final DeferredHolder<Item, Item> ROYAL_JELLY = ITEMS.register("royal_jelly", () -> new RoyalJellyItem(new Item.Properties()));
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CHAOTIC_MODE_TAB = CREATIVE_MODE_TABS.register("chaotic_mode", () -> CreativeModeTab.builder()
-            .icon(() -> new ItemStack(ROYAL_JELLY.get()))
-            .build());
-    public static final DeferredHolder<Item, Item> PUTRID_BAIT = ITEMS.register("putrid_bait", () -> new PutridBaitItem(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CALCIUM = ITEMS.register("calcium", () -> new CalciumItem(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SUSPICIOUS_BUG = ITEMS.register("suspicious_bug", () -> new SuspiciousBugItem(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CORRODING_LURE = ITEMS.register("corroding_lure", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.IRON_WORM.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> LUNAR_TOTEM = ITEMS.register("lunar_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.WEREWOLF_TRIBE_CHIEF.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> STORM_TOTEM = ITEMS.register("storm_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SKY_SERPENT.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> INFERNAL_TOTEM = ITEMS.register("infernal_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.HELL_SERPENT.get(), true, Set.of(Level.NETHER), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> FROST_TOTEM = ITEMS.register("frost_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.FROZEN_SERPENT.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> DEEP_TOTEM = ITEMS.register("deep_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.KRAKEN_GUARDIAN.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> END_TOTEM = ITEMS.register("end_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.WENDIGO_WARLORD.get(), true, Set.of(Level.END), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> SINFUL_TOTEM = ITEMS.register("sinful_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SINFUL_SQUIRE.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> BISHOP_TOTEM = ITEMS.register("bishop_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SINFUL_BISHOP.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> KNIGHT_TOTEM = ITEMS.register("knight_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SINISTER_KNIGHT.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> FLAME_TOTEM = ITEMS.register("flame_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.FELIO_OF_FLAME.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> ICE_TOTEM = ITEMS.register("ice_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.IEIRITH_OF_ICE.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> THUNDER_TOTEM = ITEMS.register("thunder_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.THERIM_OF_THUNDER.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> WIND_TOTEM = ITEMS.register("wind_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.WAHIKO_OF_WIND.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> CHERRY_TOTEM = ITEMS.register("cherry_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SAKURAI_WAHIKO.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> SHADOW_TOTEM = ITEMS.register("shadow_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.SERRIK_OF_SHADOW.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> RUIN_TOTEM = ITEMS.register("ruin_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.LUCIUS_RETAINER_OF_RUIN.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> VISIONS_TOTEM = ITEMS.register("visions_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.DRALLIUS_VISIONS_OF_DOOM.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-    public static final DeferredHolder<Item, Item> CHAOS_TOTEM = ITEMS.register("chaos_totem", () -> new BossSummonItem(
-            (EntityType<? extends LivingEntity>) ModEntities.DRALLIUS_CHAOS_UNLEASHED.get(), true, Set.of(Level.OVERWORLD), new Item.Properties()) {});
-
-    // King Slime drops
-    public static final DeferredHolder<Item, Item> CONDENSED_SLIME = ITEMS.register("condensed_slime", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SLIME_BALL_SLINGSHOT = ITEMS.register("slime_ball_slingshot", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SLIME_SHIELD = ITEMS.register("slime_shield", () -> new Item(new Item.Properties()));
-
-    // Zombie / Skeleton General drops
-    public static final DeferredHolder<Item, Item> FORGOTTEN_INSIGNIA = ITEMS.register("forgotten_insignia", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> UNDEAD_SWORD = ITEMS.register("undead_sword", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> UNDEAD_BOW = ITEMS.register("undead_bow", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> TOMB_CHESTPLATE = ITEMS.register("tomb_chestplate", () -> new Item(new Item.Properties()));
-
-    // Queen Spider drops
-    public static final DeferredHolder<Item, Item> QUEEN_SILK = ITEMS.register("queen_silk", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SPIDER_NECKLACE = ITEMS.register("spider_necklace", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> WEBBER = ITEMS.register("webber", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> NOXIOUS_DAGGER = ITEMS.register("noxious_dagger", () -> new Item(new Item.Properties()));
-
-    // Iron Worm drops
-    public static final DeferredHolder<Item, Item> METEOR_IRON_SHARD = ITEMS.register("meteor_iron_shard", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> DRILL_SHAPED_TEETH = ITEMS.register("drill_shaped_teeth", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> IRON_SCALE = ITEMS.register("iron_scale", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> IRON_BONE_FRAGMENT = ITEMS.register("iron_bone_fragment", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> IRON_MANDIBLE_BLADE = ITEMS.register("iron_mandible_blade", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> IRON_SPINE_SPEAR = ITEMS.register("iron_spine_spear", () -> new Item(new Item.Properties()));
-
-    // Werewolf Tribe Chief drops
-    public static final DeferredHolder<Item, Item> WEREWOLF_FANG = ITEMS.register("werewolf_fang", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MOON_CLAW = ITEMS.register("moon_claw", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> LUNAR_PELT = ITEMS.register("lunar_pelt", () -> new Item(new Item.Properties()));
-
-    // Sky Serpent drops
-    public static final DeferredHolder<Item, Item> SERPENT_FANG = ITEMS.register("serpent_fang", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SKY_SCALE = ITEMS.register("sky_scale", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CLOUD_ESS = ITEMS.register("cloud_essence", () -> new Item(new Item.Properties()));
-
-    // Hell Serpent drops
-    public static final DeferredHolder<Item, Item> HELL_SCALE = ITEMS.register("hell_scale", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> INFERNAL_CORE = ITEMS.register("infernal_core", () -> new Item(new Item.Properties()));
-
-    // Frozen Serpent drops
-    public static final DeferredHolder<Item, Item> FROST_FANG = ITEMS.register("frost_fang", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> EVERFROST_SHARD = ITEMS.register("everfrost_shard", () -> new Item(new Item.Properties()));
-
-    // Kraken Guardian drops
-    public static final DeferredHolder<Item, Item> KRAKEN_TENTACLE = ITEMS.register("kraken_tentacle", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> DEEP_PRISM = ITEMS.register("deep_prism", () -> new Item(new Item.Properties()));
-
-    // Wendigo Warlord drops
-    public static final DeferredHolder<Item, Item> WENDIGO_CLAW = ITEMS.register("wendigo_claw", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SHADOW_HEART = ITEMS.register("shadow_heart", () -> new Item(new Item.Properties()));
-
-    // Sinful Squire drops
-    public static final DeferredHolder<Item, Item> SINFUL_BLADE = ITEMS.register("sinful_blade", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> PENITENT_SHIELD = ITEMS.register("penitent_shield", () -> new Item(new Item.Properties()));
-
-    // Sinful Bishop drops
-    public static final DeferredHolder<Item, Item> BISHOP_STAFF = ITEMS.register("bishop_staff", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> HOLY_SEAL = ITEMS.register("holy_seal", () -> new Item(new Item.Properties()));
-
-    // Sinister Knight drops
-    public static final DeferredHolder<Item, Item> KNIGHT_LANCE = ITEMS.register("knight_lance", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> DARK_PLATING = ITEMS.register("dark_plating", () -> new Item(new Item.Properties()));
-
-    // Felio, of Flame drops
-    public static final DeferredHolder<Item, Item> CURSED_FLAMES = ITEMS.register("cursed_flames", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SCORCHED_EARTH = ITEMS.register("scorched_earth", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> INSIGNIA_OF_FIRE = ITEMS.register("insignia_of_fire", () -> new Item(new Item.Properties()));
-
-    // Ieirith, of Ice drops
-    public static final DeferredHolder<Item, Item> EVERFROSTED_GLASS = ITEMS.register("everfrosted_glass", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> GRAN_IEIRITH = ITEMS.register("gran_ieirith", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> INSIGNIA_OF_ICE = ITEMS.register("insignia_of_ice", () -> new Item(new Item.Properties()));
-
-    // Therim, of Thunder drops
-    public static final DeferredHolder<Item, Item> ROARING_SPARK = ITEMS.register("roaring_spark", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> THUNDERBIRD = ITEMS.register("thunderbird", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> INSIGNIA_OF_THUNDER = ITEMS.register("insignia_of_thunder", () -> new Item(new Item.Properties()));
-
-    // Wahiko, of Wind drops
-    public static final DeferredHolder<Item, Item> WIND_ESSENCE = ITEMS.register("wind_essence", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CHERRY_PETAL = ITEMS.register("cherry_petal", () -> new Item(new Item.Properties()));
-
-    // Sakurai Wahiko drops
-    public static final DeferredHolder<Item, Item> SAKURAI_BLADE = ITEMS.register("sakurai_blade", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> BLOSSOM_CORE = ITEMS.register("blossom_core", () -> new Item(new Item.Properties()));
-
-    // Serrik, of Shadow drops
-    public static final DeferredHolder<Item, Item> UMBRAL_SPORES = ITEMS.register("umbral_spores", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> DEPTH_ASCENDER = ITEMS.register("depth_ascender", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> INSIGNIA_OF_SHADOW = ITEMS.register("insignia_of_shadow", () -> new Item(new Item.Properties()));
-
-    // Lucius, Retainer of Ruin drops
-    public static final DeferredHolder<Item, Item> RUIN_SHARD = ITEMS.register("ruin_shard", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> VOID_ESSENCE = ITEMS.register("void_essence", () -> new Item(new Item.Properties()));
-
-    // Drallius drops
-    public static final DeferredHolder<Item, Item> VISIONS_OF_CHAOS = ITEMS.register("visions_of_chaos", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> FINALITY = ITEMS.register("finality", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CHAOTIC_CIRCLET = ITEMS.register("chaotic_circlet", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CHAOTIC_MANTLE = ITEMS.register("chaotic_mantle", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CHAOTIC_PLATING = ITEMS.register("chaotic_plating", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> CHAOTIC_KICKS = ITEMS.register("chaotic_kicks", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> THE_CREDITS = ITEMS.register("the_credits", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> FROZONE = ITEMS.register("frozone", () -> new Item(new Item.Properties()));
-
-    // Music discs
-    public static final DeferredHolder<Item, Item> MUSIC_DISC_SERVANTS = ITEMS.register("music_disc_servants", () -> new MusicDiscItem(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MUSIC_DISC_UNIVERSE = ITEMS.register("music_disc_universe", () -> new MusicDiscItem(new Item.Properties()));
-
-    // Boss spawn eggs
-    public static final DeferredHolder<Item, SpawnEggItem> KING_SLIME_SPAWN_EGG = ITEMS.register("king_slime_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.KING_SLIME.get(), 0x00AAFF, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> ZOMBIE_GENERAL_SPAWN_EGG = ITEMS.register("zombie_general_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.ZOMBIE_GENERAL.get(), 0x808080, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SKELETON_GENERAL_SPAWN_EGG = ITEMS.register("skeleton_general_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SKELETON_GENERAL.get(), 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> QUEEN_SPIDER_SPAWN_EGG = ITEMS.register("queen_spider_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.QUEEN_SPIDER.get(), 0xFF00FF, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> IRON_WORM_SPAWN_EGG = ITEMS.register("iron_worm_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.IRON_WORM.get(), WormVariant.IRON.eggPrimary(), WormVariant.IRON.eggSecondary(), new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> EARTH_WORM_SPAWN_EGG = ITEMS.register("earth_worm_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.EARTH_WORM.get(), WormVariant.EARTH.eggPrimary(), WormVariant.EARTH.eggSecondary(), new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> WEREWOLF_TRIBE_CHIEF_SPAWN_EGG = ITEMS.register("werewolf_tribe_chief_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.WEREWOLF_TRIBE_CHIEF.get(), 0x808080, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SKY_SERPENT_SPAWN_EGG = ITEMS.register("sky_serpent_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SKY_SERPENT.get(), WormVariant.SKY.eggPrimary(), WormVariant.SKY.eggSecondary(), new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> HELL_SERPENT_SPAWN_EGG = ITEMS.register("hell_serpent_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.HELL_SERPENT.get(), WormVariant.HELL.eggPrimary(), WormVariant.HELL.eggSecondary(), new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> OCEAN_SERPENT_SPAWN_EGG = ITEMS.register("ocean_serpent_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.OCEAN_SERPENT.get(), WormVariant.OCEAN.eggPrimary(), WormVariant.OCEAN.eggSecondary(), new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> FROZEN_SERPENT_SPAWN_EGG = ITEMS.register("frozen_serpent_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.FROZEN_SERPENT.get(), 0x00FFFF, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> KRAKEN_GUARDIAN_SPAWN_EGG = ITEMS.register("kraken_guardian_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.KRAKEN_GUARDIAN.get(), 0x800080, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> WENDIGO_WARLORD_SPAWN_EGG = ITEMS.register("wendigo_warlord_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.WENDIGO_WARLORD.get(), 0x000000, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SINFUL_SQUIRE_SPAWN_EGG = ITEMS.register("sinful_squire_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SINFUL_SQUIRE.get(), 0xFF0000, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SINFUL_BISHOP_SPAWN_EGG = ITEMS.register("sinful_bishop_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SINFUL_BISHOP.get(), 0x800080, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SINISTER_KNIGHT_SPAWN_EGG = ITEMS.register("sinister_knight_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SINISTER_KNIGHT.get(), 0x404040, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> FELIO_OF_FLAME_SPAWN_EGG = ITEMS.register("felio_of_flame_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.FELIO_OF_FLAME.get(), 0xFF4500, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> IEIRITH_OF_ICE_SPAWN_EGG = ITEMS.register("ieirith_of_ice_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.IEIRITH_OF_ICE.get(), 0x00BFFF, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> THERIM_OF_THUNDER_SPAWN_EGG = ITEMS.register("therim_of_thunder_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.THERIM_OF_THUNDER.get(), 0xFFA500, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> WAHIKO_OF_WIND_SPAWN_EGG = ITEMS.register("wahiko_of_wind_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.WAHIKO_OF_WIND.get(), 0x90EE90, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SAKURAI_WAHIKO_SPAWN_EGG = ITEMS.register("sakurai_wahiko_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SAKURAI_WAHIKO.get(), 0xFF69B4, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> SERRIK_OF_SHADOW_SPAWN_EGG = ITEMS.register("serrik_of_shadow_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.SERRIK_OF_SHADOW.get(), 0x191970, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> LUCIUS_RETAINER_OF_RUIN_SPAWN_EGG = ITEMS.register("lucius_retainer_of_ruin_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.LUCIUS_RETAINER_OF_RUIN.get(), 0x8B0000, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> DRALLIUS_VISIONS_OF_DOOM_SPAWN_EGG = ITEMS.register("drallius_visions_of_doom_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.DRALLIUS_VISIONS_OF_DOOM.get(), 0x4B0082, 0xFFFFFF, new Item.Properties()));
-    public static final DeferredHolder<Item, SpawnEggItem> DRALLIUS_CHAOS_UNLEASHED_SPAWN_EGG = ITEMS.register("drallius_chaos_unleashed_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.DRALLIUS_CHAOS_UNLEASHED.get(), 0x800080, 0xFFFFFF, new Item.Properties()));
-
     public SenbonzakuraMod(IEventBus modEventBus) {
         ModGameRules.init();
         ITEMS.register(modEventBus);
-        CREATIVE_MODE_TABS.register(modEventBus);
-        ModEntities.ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
         MOB_EFFECTS.register(modEventBus);
         //? if neoforge {
         ModSounds.SOUND_EVENTS.register(modEventBus);
         //?}
         modEventBus.addListener(this::addCreative);
-        modEventBus.addListener(this::onEntityAttributes);
         //? if neoforge {
-        modEventBus.addListener(this::onRegisterSpawnPlacements);
         NeoForge.EVENT_BUS.addListener(this::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(this::onLevelTick);
         NeoForge.EVENT_BUS.addListener(this::onLivingDamage);
@@ -775,171 +550,7 @@ public class SenbonzakuraMod {
             event.accept(COPPER_COIN.get());
             event.accept(GOLD_COIN.get());
             event.accept(SHINY_COIN.get());
-            event.accept(ROYAL_JELLY.get());
-            event.accept(PUTRID_BAIT.get());
-            event.accept(CALCIUM.get());
-            event.accept(SUSPICIOUS_BUG.get());
-            event.accept(CONDENSED_SLIME.get());
-            event.accept(SLIME_BALL_SLINGSHOT.get());
-            event.accept(SLIME_SHIELD.get());
-            event.accept(FORGOTTEN_INSIGNIA.get());
-            event.accept(UNDEAD_SWORD.get());
-            event.accept(UNDEAD_BOW.get());
-            event.accept(TOMB_CHESTPLATE.get());
-            event.accept(QUEEN_SILK.get());
-            event.accept(SPIDER_NECKLACE.get());
-            event.accept(WEBBER.get());
-            event.accept(NOXIOUS_DAGGER.get());
-            event.accept(CORRODING_LURE.get());
-            event.accept(LUNAR_TOTEM.get());
-            event.accept(STORM_TOTEM.get());
-            event.accept(INFERNAL_TOTEM.get());
-            event.accept(FROST_TOTEM.get());
-            event.accept(DEEP_TOTEM.get());
-            event.accept(END_TOTEM.get());
-            event.accept(SINFUL_TOTEM.get());
-            event.accept(BISHOP_TOTEM.get());
-            event.accept(KNIGHT_TOTEM.get());
-            event.accept(FLAME_TOTEM.get());
-            event.accept(ICE_TOTEM.get());
-            event.accept(THUNDER_TOTEM.get());
-            event.accept(WIND_TOTEM.get());
-            event.accept(CHERRY_TOTEM.get());
-            event.accept(SHADOW_TOTEM.get());
-            event.accept(RUIN_TOTEM.get());
-            event.accept(VISIONS_TOTEM.get());
-            event.accept(CHAOS_TOTEM.get());
-            event.accept(METEOR_IRON_SHARD.get());
-            event.accept(DRILL_SHAPED_TEETH.get());
-            event.accept(IRON_SCALE.get());
-            event.accept(IRON_BONE_FRAGMENT.get());
-            event.accept(IRON_MANDIBLE_BLADE.get());
-            event.accept(IRON_SPINE_SPEAR.get());
-            event.accept(WEREWOLF_FANG.get());
-            event.accept(MOON_CLAW.get());
-            event.accept(LUNAR_PELT.get());
-            event.accept(SERPENT_FANG.get());
-            event.accept(SKY_SCALE.get());
-            event.accept(CLOUD_ESS.get());
-            event.accept(HELL_SCALE.get());
-            event.accept(INFERNAL_CORE.get());
-            event.accept(FROST_FANG.get());
-            event.accept(EVERFROST_SHARD.get());
-            event.accept(KRAKEN_TENTACLE.get());
-            event.accept(DEEP_PRISM.get());
-            event.accept(WENDIGO_CLAW.get());
-            event.accept(SHADOW_HEART.get());
-            event.accept(SINFUL_BLADE.get());
-            event.accept(PENITENT_SHIELD.get());
-            event.accept(BISHOP_STAFF.get());
-            event.accept(HOLY_SEAL.get());
-            event.accept(KNIGHT_LANCE.get());
-            event.accept(DARK_PLATING.get());
-            event.accept(CURSED_FLAMES.get());
-            event.accept(SCORCHED_EARTH.get());
-            event.accept(INSIGNIA_OF_FIRE.get());
-            event.accept(EVERFROSTED_GLASS.get());
-            event.accept(GRAN_IEIRITH.get());
-            event.accept(INSIGNIA_OF_ICE.get());
-            event.accept(ROARING_SPARK.get());
-            event.accept(THUNDERBIRD.get());
-            event.accept(INSIGNIA_OF_THUNDER.get());
-            event.accept(WIND_ESSENCE.get());
-            event.accept(CHERRY_PETAL.get());
-            event.accept(SAKURAI_BLADE.get());
-            event.accept(BLOSSOM_CORE.get());
-            event.accept(UMBRAL_SPORES.get());
-            event.accept(DEPTH_ASCENDER.get());
-            event.accept(INSIGNIA_OF_SHADOW.get());
-            event.accept(RUIN_SHARD.get());
-            event.accept(VOID_ESSENCE.get());
-            event.accept(VISIONS_OF_CHAOS.get());
-            event.accept(FINALITY.get());
-            event.accept(CHAOTIC_CIRCLET.get());
-            event.accept(CHAOTIC_MANTLE.get());
-            event.accept(CHAOTIC_PLATING.get());
-            event.accept(CHAOTIC_KICKS.get());
-            event.accept(THE_CREDITS.get());
-            event.accept(FROZONE.get());
-            event.accept(MUSIC_DISC_SERVANTS.get());
-            event.accept(MUSIC_DISC_UNIVERSE.get());
         }
-        if (event.getTabKey() == CHAOTIC_MODE_TAB.getKey()) {
-            event.accept(KING_SLIME_SPAWN_EGG.get());
-            event.accept(ZOMBIE_GENERAL_SPAWN_EGG.get());
-            event.accept(SKELETON_GENERAL_SPAWN_EGG.get());
-            event.accept(QUEEN_SPIDER_SPAWN_EGG.get());
-            event.accept(IRON_WORM_SPAWN_EGG.get());
-            event.accept(EARTH_WORM_SPAWN_EGG.get());
-            event.accept(WEREWOLF_TRIBE_CHIEF_SPAWN_EGG.get());
-            event.accept(SKY_SERPENT_SPAWN_EGG.get());
-            event.accept(HELL_SERPENT_SPAWN_EGG.get());
-            event.accept(OCEAN_SERPENT_SPAWN_EGG.get());
-            event.accept(FROZEN_SERPENT_SPAWN_EGG.get());
-            event.accept(KRAKEN_GUARDIAN_SPAWN_EGG.get());
-            event.accept(WENDIGO_WARLORD_SPAWN_EGG.get());
-            event.accept(SINFUL_SQUIRE_SPAWN_EGG.get());
-            event.accept(SINFUL_BISHOP_SPAWN_EGG.get());
-            event.accept(SINISTER_KNIGHT_SPAWN_EGG.get());
-            event.accept(FELIO_OF_FLAME_SPAWN_EGG.get());
-            event.accept(IEIRITH_OF_ICE_SPAWN_EGG.get());
-            event.accept(THERIM_OF_THUNDER_SPAWN_EGG.get());
-            event.accept(WAHIKO_OF_WIND_SPAWN_EGG.get());
-            event.accept(SAKURAI_WAHIKO_SPAWN_EGG.get());
-            event.accept(SERRIK_OF_SHADOW_SPAWN_EGG.get());
-            event.accept(LUCIUS_RETAINER_OF_RUIN_SPAWN_EGG.get());
-            event.accept(DRALLIUS_VISIONS_OF_DOOM_SPAWN_EGG.get());
-            event.accept(DRALLIUS_CHAOS_UNLEASHED_SPAWN_EGG.get());
-        }
-    }
-
-    //? if neoforge {
-    private void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-        // The biome modifier JSON decides *where* hell serpents spawn; this only says how.
-        registerWormPlacement(event, ModEntities.IRON_WORM.get());
-        registerWormPlacement(event, ModEntities.EARTH_WORM.get());
-        registerWormPlacement(event, ModEntities.HELL_SERPENT.get());
-        registerWormPlacement(event, ModEntities.SKY_SERPENT.get());
-        // The ocean serpent is water-only: placement requires water at the spawn block.
-        event.register(ModEntities.OCEAN_SERPENT.get(), SpawnPlacementTypes.IN_WATER,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                OceanSerpentEntity::checkOceanSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-    }
-
-    private static <T extends WormEntity> void registerWormPlacement(RegisterSpawnPlacementsEvent event,
-                                                                     EntityType<T> type) {
-        event.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                WormEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-    }
-    //?}
-
-    private void onEntityAttributes(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.KING_SLIME.get(), KingSlimeEntity.createAttributes().build());
-        event.put(ModEntities.ZOMBIE_GENERAL.get(), ZombieGeneralEntity.createAttributes().build());
-        event.put(ModEntities.SKELETON_GENERAL.get(), SkeletonGeneralEntity.createAttributes().build());
-        event.put(ModEntities.QUEEN_SPIDER.get(), QueenSpiderEntity.createAttributes().build());
-        event.put(ModEntities.IRON_WORM.get(), WormEntity.createAttributes(WormVariant.IRON).build());
-        event.put(ModEntities.EARTH_WORM.get(), WormEntity.createAttributes(WormVariant.EARTH).build());
-        event.put(ModEntities.WEREWOLF_TRIBE_CHIEF.get(), WerewolfTribeChiefEntity.createAttributes().build());
-        event.put(ModEntities.SKY_SERPENT.get(), WormEntity.createAttributes(WormVariant.SKY).build());
-        event.put(ModEntities.HELL_SERPENT.get(), WormEntity.createAttributes(WormVariant.HELL).build());
-        event.put(ModEntities.OCEAN_SERPENT.get(), WormEntity.createAttributes(WormVariant.OCEAN).build());
-        event.put(ModEntities.FROZEN_SERPENT.get(), FrozenSerpentEntity.createAttributes().build());
-        event.put(ModEntities.KRAKEN_GUARDIAN.get(), KrakenGuardianEntity.createAttributes().build());
-        event.put(ModEntities.WENDIGO_WARLORD.get(), WendigoWarlordEntity.createAttributes().build());
-        event.put(ModEntities.SINFUL_SQUIRE.get(), SinfulSquireEntity.createAttributes().build());
-        event.put(ModEntities.SINFUL_BISHOP.get(), SinfulBishopEntity.createAttributes().build());
-        event.put(ModEntities.SINISTER_KNIGHT.get(), SinisterKnightEntity.createAttributes().build());
-        event.put(ModEntities.FELIO_OF_FLAME.get(), FelioOfFlameEntity.createAttributes().build());
-        event.put(ModEntities.IEIRITH_OF_ICE.get(), IeirithOfIceEntity.createAttributes().build());
-        event.put(ModEntities.THERIM_OF_THUNDER.get(), TherimOfThunderEntity.createAttributes().build());
-        event.put(ModEntities.WAHIKO_OF_WIND.get(), WahikoOfWindEntity.createAttributes().build());
-        event.put(ModEntities.SAKURAI_WAHIKO.get(), SakuraiWahikoEntity.createAttributes().build());
-        event.put(ModEntities.SERRIK_OF_SHADOW.get(), SerrikOfShadowEntity.createAttributes().build());
-        event.put(ModEntities.LUCIUS_RETAINER_OF_RUIN.get(), LuciusRetainerOfRuinEntity.createAttributes().build());
-        event.put(ModEntities.DRALLIUS_VISIONS_OF_DOOM.get(), DralliusVisionsOfDoomEntity.createAttributes().build());
-        event.put(ModEntities.DRALLIUS_CHAOS_UNLEASHED.get(), DralliusChaosUnleashedEntity.createAttributes().build());
     }
 
     /** SimpleParticleType's constructor is protected, so expose a public subclass for registration. */

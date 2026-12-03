@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "combat",
+  "ingredients": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "senbonzakura:sinners_ash"
+    },
+    {
+      "item": "senbonzakura:sacred_threads"
+    },
+    {
+      "item": "senbonzakura:tamahagane"
+    }
+  ],
+  "result": {
+    "id": "senbonzakura:wendigo",
+    "count": 1
+  }
+}

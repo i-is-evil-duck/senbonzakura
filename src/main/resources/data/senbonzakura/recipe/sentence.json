@@ -9,10 +9,14 @@
       "item": "senbonzakura:sinners_ash"
     },
     {
-      "item": "senbonzakura:tamahagane"
+      "item": "senbonzakura:frozen_core"
+    },
+    {
+      "item": "senbonzakura:supreme_alloy"
     }
   ],
   "result": {
-    "id": "senbonzakura:matthias_curseblade"
+    "id": "senbonzakura:sentence",
+    "count": 1
   }
 }

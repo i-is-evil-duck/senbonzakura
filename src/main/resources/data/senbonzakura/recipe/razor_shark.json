@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "combat",
+  "ingredients": [
+    {
+      "item": "minecraft:trident"
+    },
+    {
+      "item": "senbonzakura:inky_pearl"
+    },
+    {
+      "item": "senbonzakura:skystone"
+    },
+    {
+      "item": "senbonzakura:supreme_alloy"
+    }
+  ],
+  "result": {
+    "id": "senbonzakura:razor_shark",
+    "count": 1
+  }
+}

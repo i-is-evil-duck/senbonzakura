@@ -3,98 +3,20 @@
 A **Minecraft NeoForge 1.21.1** mod adding legendary weapons, crafting materials, coins, and custom enchantments.
 
 **Author**: j3ly  
-**Version**: 2.1.0 (Minecraft 1.21.1, NeoForge 21.1.x, Java 21)
+**Version**: 3.0.0 (Minecraft 1.21.1, NeoForge 21.1.x, Java 21)
 
-## Recap of recent changes
+## 3.0.0 — Weapons-only release
 
-**2.1.0** — Segmented Worms & Serpents
-- Replaced the Iron Worm, Hell Serpent and Sky Serpent placeholders with real segmented worm entities: multi-part bodies that follow a position trail, cobra-like rear-up strikes (Iron/Hell) and phantom-style circling/swoop AI (Sky), custom textures, and boss bars
-- Boss HP preserved (Iron Worm 480, Hell Serpent 480, Sky Serpent 420) and registry IDs unchanged, so loot tables, advancements and summon items keep working
-- Added **Earthworm** (14 HP, spawn egg only) and **Ocean Serpent** (30 HP, water-only) as new regular mobs with their own loot tables
-- Natural spawning: Hell Serpent in crimson forest / warped forest / soul sand valley, Ocean Serpent in all ocean biomes
-- Added spawn eggs for all five worms and item models for all 25 boss spawn eggs (previously rendered as checkerboards)
+Senbonzakura is now focused exclusively on **weapons, crafting materials, and coins**.
 
-**2.0.6** — Comprehensive Boss Fixes
-- Fixed root cause of repeating attribute crashes: all bosses now inherit complete vanilla attribute sets (IronGolem, Mob, Zombie, Skeleton, Spider parents)
-- Fixed King Slime spawn NPE (setSize needs ATTACK_DAMAGE) and boss health override order
-- Fixed entity renderer registration bus (MOD bus instead of GAME bus)
-- Fixed King Slime boss bar not clearing on death
-- Fixed summon items ignoring dimension restrictions
-- Fixed invalid `minecraft:prismarine_block` in deep_totem recipe → `minecraft:prismarine`
-- Fixed null entity type in CorrodingLureItem
+- All Chaotic Mode bosses, worms/serpents, spawn eggs, summon items, boss drops, boss loot tables, advancements, and biome modifiers have moved to the separate **Chaos Mode** mod.
+- Razor Shark, Sentence, and Wendigo are now craftable in addition to their existing mob drop chances.
+- Removed the redundant legacy recipe directory and all boss-only assets, models, textures, and language entries.
+- Existing weapons, crafting materials, coins, enchantments, effects, commands, and Ducky's Wand behaviour are unchanged.
 
-**2.0.5** — Attribute Fixes (gravity)
-- Fixed `generic.gravity` attribute crash: added GRAVITY to all boss attribute suppliers
-- Bosses no longer crash on entity tick (aiStep → travel → getGravity)
+### Previous release: 2.1.0
 
-**2.0.4** — Renderer + Attribute Fixes
-- Fixed `generic.scale` attribute crash: added SCALE to all boss attribute suppliers
-- Fixed `generic.follow_range` crash: added FOLLOW_RANGE to all tier 1 bosses
-- All bosses now have proper attribute registration for rendering
-
-**2.0.3** — Entity Renderer Fix
-- Fixed crash on boss summon/render: registered entity renderers for all 23 bosses
-- Tier 1 bosses use vanilla renderers (SlimeRenderer, ZombieRenderer, SkeletonRenderer, SpiderRenderer)
-- Iron Golem-based bosses use IronGolemRenderer as placeholder
-
-**2.0.2** — Spawn Eggs & Creative Tab
-- Added new "Chaotic Mode" creative tab with spawn eggs for all 23 bosses
-- Fixed FOLLOW_RANGE attribute on King Slime, Zombie General, Skeleton General, Queen Spider (crash on summon)
-- Fixed deep_totem recipe format (id instead of item)
-- Fixed duplicate creative tab entry crash
-
-**2.0.1** — Chaotic Mode Bosses: Fixes
-- Fixed duplicate creative tab entry crash (werewolf_fang)
-- Added missing item models for all 88 new items
-- Fixed skeleton_general loot table (minecraft:bones → minecraft:bone)
-
-**2.0.0** — Chaotic Mode Bosses: Full Release
-- All 23 Chaotic Mode bosses implemented with Iron Golem placeholder reskins
-- Tier 1 (Pre-Iron Worm): King Slime, Zombie General, Skeleton General, Queen Spider, Iron Worm
-- Post-Ender Dragon/Wither: Werewolf Tribe Chief, Sky Serpent, Hell Serpent
-- Post-Warden: Frozen Serpent, Kraken Guardian, Wendigo Warlord
-- Post-Wendigo Warlord: Sinful Squire, Sinful Bishop, Sinister Knight
-- Post-Sinister Knight: Felio of Flame, Ieirith of Ice, Therim of Thunder, Wahiko of Wind, Sakurai Wahiko (Cherry Grove), Serrik of Shadow
-- Final: Lucius Retainer of Ruin, Drallius Visions of Doom, Drallius Chaos UNLEASHED
-- All bosses have custom AI abilities, boss bars, anti-despawn, and loot tables
-- 23 one-time-use summon items with crafting recipes
-- 22-tier advancement progression tree
-- 2 new music discs: "Servants of the Scourge" and "Scourge of the Universe & Universal Collapse"
-- Textures: Zombie General grey skin, Queen Spider 2x scale — DONE
-- See assets.md for all remaining textures and audio assets needed
-
-**1.9.8** — Chaotic Mode Bosses: Custom AI
-- **King Slime** — jump slam every 60 ticks: leaps at the player, area damage on landing (6 HP).
-- **Zombie General** — undead cleave every 120 ticks: sweeping arc attack in front (4 HP).
-- **Skeleton General** — arrow barrage every 80 ticks: fires 3-5 arrows at the target.
-- **Queen Spider** — web trap every 100 ticks: places 6 cobwebs around the target.
-- All bosses share a custom AI tick framework (`onCustomAiTick()` hook), boss bars, and anti-despawn.
-
-**1.9.7** — Chaotic Mode Bosses (Tier 1, expanded)
-- **Zombie General** added — 80 HP (40 hearts), vanilla zombie reskin (grey skin texture), drops Rotten Flesh, Iron Ingots, Forgotten Insignia (50%), Undead Sword (25%), Tomb Chestplate (25%).
-- **Skeleton General** added — 80 HP (40 hearts), vanilla skeleton reskin, drops Bones, Iron Ingots, Forgotten Insignia (50%), Undead Bow (25%), Tomb Chestplate (25%).
-- **Queen Spider** added — 90 HP (45 hearts), vanilla spider reskin at 2x size, drops String, Spider Eyes, Queen Silk (50%), Spider Necklace (25%), Webber (25%), Noxious Dagger (10%).
-- **Summon items:** Putrid Bait (gold block + 4 rotten flesh + 2 poisonous potato), Calcium (4 bone blocks + 4 milk buckets), Suspicious Bug (4 wool + 4 fermented spider eyes + 1 potion).
-- **New drops:** Forgotten Insignia, Undead Sword, Undead Bow, Tomb Chestplate, Queen Silk, Spider Necklace, Webber, Noxious Dagger.
-- Advancement chain: *Slime Sovereign* → *General of the Undead* → *General of the Bones* → *Queen of the Web*.
-
-**1.9.6** — Chaotic Mode Bosses (Tier 1)
-- **King Slime** added — 44 HP (22 hearts), vanilla slime reskin with boss bar, splits into smaller slimes on defeat.
-- **Royal Jelly** summon item added — crafted with 1 honey comb + 8 slime blocks. One-time use, Overworld-only.
-- King Slime drops: Slime Balls (24–64), Condensed Slime (5–24), Slime Ball Slingshot (25%), Slime Shield (25%).
-- Advancement tree started: *Chaotic Mode* (root) → *Slime Sovereign* (kill King Slime).
-
-**1.9.5**
-- **New Ducky's Wand recipe:** shaped vertically — Gold Duck Egg on top, Breeze Rod in the middle, Shiny Coin on the bottom.
-- **Gold Duck Eggs** are laid by Gold Ducks. Gold Ducks cannot spawn naturally: feed any normal duck a Shiny Coin for a **1/15 chance** to turn it into one. (Requires Ducky's Duck Mod 1.1.0+.)
-- **Wand ducks:** left-click shots now spawn a random duck at the impact point which immediately dies and drops nothing. If Ducky's Duck Mod is not installed, the original duck-sprite projectile effect is used. The duck mod is declared as an optional dependency.
-- Added `/droprate` entries for the new gold duck transformation.
-
-**1.9.4**
-- Ducky Domain is now a sealed white room with an unbreakable outer barrier; its entry/exit chat notifications were removed.
-- Cindering Core and Cindering particle textures were swapped.
-
----
+Added segmented worms and serpents, natural Ocean Serpent spawning, and spawn egg models for all bosses. That content now lives in Chaos Mode.
 
 ## Building
 
@@ -128,9 +50,9 @@ Stonecutter `//? if neoforge {` directives. The matrix lives in
 | **Rite of Commandments** | Weapon (Sword) | Craft: 1 Netherite Sword + 2 Ultra Conductive Material + 1 Sigil of Doom + 1 Supreme Alloy + 2 Skystone + 2 Sacred Threads | 14 ATK. Lightning-themed ability with white particles. |
 | **Pyrerizer** | Weapon (Axe) | Craft: 1 Netherite Sword + 3 Sinner's Ash + 3 Cindering Core + 1 Sigil of Doom + 1 Supreme Alloy | 14 ATK. Fire ability (7s CD) with flame/smoke particles. |
 | **Yuki no Ame** | Weapon (Sword) | Craft: 1 Senbonzakura + 4 Frozen Core + 4 Excellent Princess Cut Diamond | 12 ATK. Upgraded Senbonzakura dash/sweep (5s CD) with snowflake particles. Fully charged hits have a 25% chance to apply Slowness II + Weakness for 5s. Right-click grants Swiftness II for 7s. |
-| **Razor Shark** | Weapon (Axe) | Drop: Elder Guardian 1/35, Guardian 1/350, Drowned 1/1250 | 13 ATK. Hold right-click 1.5s to aim a bubble stream, then fire a thick bubble laser (35 blocks, knockback, grey smoke flecks) — 9s CD; grants Night Vision & Water Breathing in inventory. |
-| **Sentence** | Weapon (Axe) | Drop: Warden/Wither/Ender Dragon 1/44 | 13 ATK. Hold right-click 1.5s for a 180° swing (6-block range) — 9s CD; applies Darkness & Wither (5s) to targets. |
-| **Wendigo** | Weapon (Sword) | Drop: Skeletons/Stray/Wither Skeleton 1/1250, Silverfish 1/1500 | 15 ATK. Right-click fires 64 arrows (10s CD); hits apply Slowness (2s). Supports bow enchants and Increased Arrows. |
+| **Razor Shark** | Weapon (Axe) | Craft: 1 Trident + 1 Inky Pearl + 1 Skystone + 1 Supreme Alloy. Also drops from Elder Guardian 1/35, Guardian 1/350, Drowned 1/1250 | 13 ATK. Hold right-click 1.5s to aim a bubble stream, then fire a thick bubble laser (35 blocks, knockback, grey smoke flecks) — 9s CD; grants Night Vision & Water Breathing in inventory. |
+| **Sentence** | Weapon (Axe) | Craft: 1 Netherite Sword + 1 Sinner's Ash + 1 Frozen Core + 1 Supreme Alloy. Also drops from Warden/Wither/Ender Dragon 1/44 | 13 ATK. Hold right-click 1.5s for a 180° swing (6-block range) — 9s CD; applies Darkness & Wither (5s) to targets. |
+| **Wendigo** | Weapon (Sword) | Craft: 1 Bow + 1 Sinner's Ash + 1 Sacred Threads + 1 Tamahagane. Also drops from Skeletons/Stray/Wither Skeleton 1/1250, Silverfish 1/1500 | 15 ATK. Right-click fires 64 arrows (10s CD); hits apply Slowness (2s). Supports bow enchants and Increased Arrows. |
 | **Empire Staff** | Weapon (Staff) | Craft: 1 Perfect Radiant Cut Diamond + 1 Blaze Rod + 1 Breeze Rod | 12 ATK, 1.6 swing speed. Hold right-click 2s to drop 6 random splash potions (good/bad, 7s duration) around you and nearby enemies — 15s CD. White divine particles. |
 | **God Rock** | Weapon/Special | Craft: 1 Yuki no Ame + 2 Crescent Blade of Winds + 1 Crypt Blade + 1 Rite of Commandments + 1 Pyrerizer | 19.5 ATK, unbreakable; grants Resistance II while held with yellow sparkles. |
 | **Matthias' Curseblade** | Weapon (Sword) | Craft (shapeless): 1 Netherite Sword + 1 Sinner's Ash + 1 Tamahagane | 9 ATK, 1.6 swing speed. Passive: each defeated mob bursts into purple particles and takes a mob-only explosion — players are never hurt and blocks are never broken. |
@@ -172,10 +94,6 @@ Stonecutter `//? if neoforge {` directives. The matrix lives in
 **Custom ability sounds**
 
 Every weapon now has its own sound event and a short placeholder tone in `assets/senbonzakura/sounds/`. To replace one, drop an `.ogg` at `assets/senbonzakura/sounds/<name>.ogg` with the same name as the entry in `sounds.json` — no code changes needed. Names: `senbonzakura_swing`, `crescent_blade_slash`, `crypt_blade_blast`, `saw_blade_axe_spin`, `rite_of_commandments_thunder`, `pyrerizer_flame`, `yuki_no_ame_swing`, `razor_shark_laser`, `sentence_swing`, `wendigo_arrows`, `empire_staff_cast`, `god_rock_pulse`, `matthias_curseblade_burst`, `duckys_wand_duck`, `duckys_wand_domain`.
-
-**Textures**
-
-- Refreshed item textures. The Ancient Amber icon is temporarily absent; it will be restored in a future update.
 
 ---
 
